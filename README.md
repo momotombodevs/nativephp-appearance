@@ -22,6 +22,20 @@
 
 NativePHP Mobile already tells you which appearance is on screen (`System::appearance()`) and fires `AppearanceChanged` when it changes. This plugin adds the missing piece: letting the user override it.
 
+> [!IMPORTANT]
+> **NativePHP Mobile 4.9+ does this natively.** Use `System::setAppearance('system' | 'light' | 'dark')` instead of this plugin. It switches the whole app (bars, sheets, and keyboard included), keeps the choice across launches, and fires `AppearanceChanged` as usual:
+>
+> ```php
+> use Native\Mobile\Facades\System;
+>
+> System::setAppearance('dark');
+> ```
+>
+> Don't combine it with this plugin: each one stores its own preference, and they would overwrite each other. This plugin stays available for apps on NativePHP Mobile 4.3 to 4.8.
+>
+> - Pull request: [NativePHP/mobile-air#733](https://github.com/NativePHP/mobile-air/pull/733)
+> - Release post: [NativePHP Mobile 4.9.0 and mobile-ui 0.11.0](https://nativephp.com/blog/nativephp-mobile-490)
+
 ## Apps using this plugin
 
 | App | Description |
